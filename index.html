@@ -1,0 +1,202 @@
+<!--Zoe Ellis T251083-->
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Stitch Rate</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+        <!-- App Icons -->
+        <link rel="icon" type="image/png" href="ios/100.png" sizes="100x100" />
+        <link rel="icon" type="image/svg+xml" href="appstore-icons/favicon.svg" />
+        <link rel="shortcut icon" href="appstore-icons/favicon.ico" />
+        <link rel="apple-touch-icon" sizes="180x180" href="ios/80.png" />
+        <meta name="apple-mobile-web-app-title" content="Stitch Rate" />
+        <link rel="manifest" href="appstore-icons/site.webmanifest" />
+
+        <meta name="theme-color" content="#B6845E">
+
+        <link rel="stylesheet" href="style.css">
+    </head>
+    <script>
+        if("serviceWorker" in navigator){window.addEventListener("load", () => {navigator.serviceWorker.register("service-worker.js")
+        .then(() => {
+            console.log("Service Worker Registered");
+        })
+        .catch(error => {
+            console.log("Service Worker Error:", error);
+        });
+        });
+        }
+
+</script>
+    <body>
+        <header class="header">
+            <div class="logo">
+                <img src="stitch-rate-horizontal-logo.png" alt="Stitch Rate Logo" class="logo-image">
+                <div class="logo-text">
+                <h1>Stitch Rate</h1>
+                <p>Crochet Pricing & Product Studio</p>
+                </div>
+            </div>
+            
+            <button id="themeToggle" class="theme-btn">
+                Toggle Theme 
+            </button>
+            <button id="installBtn" class="theme-btn">Install App</button>
+        </header>
+
+        <main class="container">
+
+            <section class="form">
+                <h2>Create Product</h2>
+
+                <div class="input-group">
+                    <label for="productName">Product Name</label>
+                    <input type="text" id="productName" placeholder="Enter product Name">
+                </div>
+
+                <div class="input-group">
+                    <label for="category">Category</label>
+
+                    <select id="category">
+                        <option value="">Select category</option>
+                        <option value="Top">Top</option>
+                        <option value="Skirt">Skirt</option>
+                        <option value="Dress">Dress</option>
+                        <option value="Bag">Bag</option>
+                        <option value="Accessories">Accessories</option>
+                        <option value="Plushies">Plushies</option>
+                    </select>
+                </div>
+
+                <div class="input-group">
+                    <label for="yarnCost">Yarn Cost (R)</label>
+                    <input type="number" id="yarnCost" placeholder="Enter yarn cost">
+                </div>
+
+                <div class="input-group">
+                    <label for="hoursWorked">Hours Worked</label>
+                    <input type="number" id="hoursWorked" placeholder="Enter hours worked">
+                </div>
+
+                <div class="input-group">
+                    <label for="difficulty">Difficulty Level</label>
+
+                    <select id="difficulty">
+                        <option value="">Select difficulty</option>
+                        <option value="1">Beginner</option>
+                        <option value="1.15">Intermediate (+15%)</option>
+                        <option value="1.3">Advanced (+30%)</option>
+                    </select>
+                </div>
+
+                <div class="input-group">
+                    <label for="profitMargin">Profit Margin (%)</label>
+                    <input type="number" id="profitMargin" placeholder="Enter profit percentage">
+                </div>
+
+                <div class="input-group">
+                    <label for="productNotes">Product Notes(Optional)</label>
+                    <textarea
+                        id="productNotes"
+                        rows="4"
+                        placeholder="Describe the product..."
+                    ></textarea>
+                </div>
+
+                <div class="input-group">
+                    <label for="productImage">Upload Product Image</label>
+                    <input type="file" id="productImage" accept="image/*">
+                </div>
+
+                <div class="image-preview">
+                    <img id="imagePreview" src="" alt="Product Preview">
+                </div>
+
+                <div class="button-group">
+                    <button id="calculateBtn" type="button">
+                        Calculate Price
+                    </button>
+
+                    <button id="saveBtn" type="button">
+                        Save Product
+                    </button>
+                </div>
+
+            </section>
+
+            <section class="result">
+             <h2>Pricing Breakdown</h2>
+              <div class="result-card">
+
+              <div class="result-item">
+                <div id="priceBreakdown">
+                    Waiting for calculation…
+                </div>
+              </div>
+              </div>
+            </section>
+
+        </main>
+
+        <section class="history">
+
+            <div class="history-header">
+                <h2>Saved Products</h2>
+            </div>
+
+            <div class="dashboard">
+
+            <div class="dashboard-card">
+                <h3>Total Products</h3>
+                <p id="totalProducts">0</p>
+            </div>
+
+            <div class="dashboard-card">
+                <h3>Average Price</h3>
+                <p id="averagePrice">R0</p>
+            </div>
+
+            </div>
+
+            <button id="exportBtn">
+                Export Products
+            </button>
+
+        <div class="search-filter-container">
+
+             <input
+                type="text"
+                id="searchInput"
+                placeholder="Search products..."
+            >
+            <select id="filterCategory">
+            <option value="All">All Categories</option>
+            <option value="Top">Tops</option>
+            <option value="Skirt">Skirts</option>
+            <option value="Dress">Dresses</option>
+            <option value="Bag">Bags</option>
+            <option value="Accessories">Accessories</option>
+            <option value="Plushies">Plushies</option>
+            </select>
+          </div>
+            <div id="productContainer" class="product-container"></div>
+        </section>
+
+        <footer class="footer">
+            <p>
+                Designed and Developed by Zoe Ellis | &copy; 2026 Stitch Rate. All Rights Reserved.
+            </p>
+        </footer>
+        
+        <div id="toastNotification" class="toast">
+            Message Here
+        </div>
+
+        <script src="script.js"></script>
+
+    </body>
+</html>
